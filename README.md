@@ -14,7 +14,7 @@ python run_tests.py
 
 Use python3 ou py se o executável Python local tiver outro nome.
 
-Saída esperada (referência teórica, a confirmar pela execução):
+Saída observada no Windows em 30/11/2026:
 
 ```
 Estados AFN: 10
@@ -56,4 +56,4 @@ A comparação enumera todas as cadeias até o comprimento indicado, incluindo a
 
 ## Limitações
 
-O sistema final reconhece padrões, não interpreta comandos gráficos completos. A minimização preserva aceitação, não capturas; as capturas permanecem na implementação histórica. Classes gerais de caracteres, retroreferências e quantificadores com chaves não são implementados. O leitor de exemplos .drw aceita comandos QUANDO LINHA CASA em uma única linha. A determinização pode consumir memória exponencial. A origem exata de eventual código reaproveitado do professor precisa ser confirmada pelo grupo. Os testes externos por outra pessoa ainda precisam ser realizados e documentados. A execução real dos testes deve ser confirmada antes da entrega.
+O sistema final reconhece padrões, não interpreta comandos gráficos completos. A minimização preserva aceitação, não capturas; as capturas permanecem na implementação histórica. Classes gerais de caracteres, retroreferências e quantificadores com chaves não são implementados. O leitor de exemplos .drw aceita comandos QUANDO LINHA CASA em uma única linha. A determinização pode consumir memória exponencial. A origem exata de eventual código reaproveitado do professor precisa ser confirmada pelo grupo. Os testes externos por outra pessoa ainda precisam ser realizados e documentados. Os 12 testes automáticos passaram no Windows em 30/11/2026; os dois exemplos integrados também passaram. A validação automática em Linux passou; a execução anterior em Windows falhou na clonagem, antes de testar o código. A compatibilidade do checkout corrigido ainda precisa ser confirmada.
