@@ -1,7 +1,6 @@
 """AFN com transições vazias e construção de Thompson."""
 from dataclasses import dataclass
 from pathlib import Path
-import re
 
 from .regex_parser import analisar_regex
 
@@ -66,7 +65,7 @@ class Afn:
             destinos = set()
             for estado in ativos:
                 for transicao in self.transicoes[estado]:
-                    if transicao.simbolo == simbolo or transicao.simbolo == QUALQUER:
+                    if transicao.simbolo != EPSILON and (transicao.simbolo == simbolo or transicao.simbolo == QUALQUER):
                         destinos.add(transicao.destino)
             ativos = self.fechoVazio(destinos)
             passos.append((simbolo, set(ativos)))
@@ -116,7 +115,27 @@ def construirAfn(arvore):
 
 def lerPadroes(caminho):
     texto = Path(caminho).read_text(encoding="utf-8")
-    return re.findall(r"QUANDO\s+LINHA\s+CASA\s*/((?:\\.|[^/])*)/", texto, re.IGNORECASE)
+    padroes = []
+    for linha in texto.splitlines():
+        partes = linha.strip().split(None, 3)
+        if len(partes) != 4 or [p.upper() for p in partes[:3]] != ["QUANDO", "LINHA", "CASA"]:
+            continue
+        trecho = partes[3]
+        if not trecho.startswith("/"):
+            continue
+        buffer = []
+        i = 1
+        while i < len(trecho):
+            if trecho[i] == "/" :
+                padroes.append("".join(buffer))
+                break
+            if trecho[i] == "\\" and i + 1 < len(trecho):
+                buffer.append(trecho[i:i+2])
+                i += 2
+            else:
+                buffer.append(trecho[i])
+                i += 1
+    return padroes
 
 
 def main():

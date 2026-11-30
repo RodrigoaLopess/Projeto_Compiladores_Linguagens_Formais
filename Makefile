@@ -1,11 +1,5 @@
-SHELL := /bin/sh
-
 .PHONY: test run
-
 test:
-	@python -m tests.test_regex
-	@python -m tests.test_automato
-	@python -m tests.test_afn
-
+	python run_tests.py
 run:
-	@python main.py
+	python main.py "(a|b)*c" ababac --alfabeto abc --comparar 4
